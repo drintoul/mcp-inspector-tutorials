@@ -1,0 +1,49 @@
+name: mcp-workbench
+
+services:
+  mcp-server:
+    build: .
+    image: mcp-workbench:latest
+    container_name: mcp-workbench
+    env_file:
+      - .env
+    ports:
+      - "${MCP_PORT:-8000}:${MCP_PORT:-8000}"
+    volumes:
+      # Documents + tutorials are read live — no restart needed.
+      - ./documents:/app/documents:ro
+      - ./tutorials:/app/tutorials:ro
+      # Code is mounted too: `docker compose restart mcp-server` picks up
+      # new/changed tools, prompts and resources without a rebuild.
+      - ./mcp_template:/app/mcp_template:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - python -c "import os,urllib.request;urllib.request.urlopen('http://127.0.0.1:'+os.environ.get('MCP_PORT','8000')+'/health')"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  inspector:
+    image: ghcr.io/modelcontextprotocol/inspector:2.16.0
+    container_name: mcp-workbench-inspector
+    environment:
+      HOST: "0.0.0.0"
+      MCP_AUTO_OPEN_ENABLED: "false"
+      # Skip the per-launch session token. Only safe because the ports below
+      # are published to 127.0.0.1 — never expose the UI on the LAN like this.
+      DANGEROUSLY_OMIT_AUTH: "true"
+      # Server catalog — a mounted file is never re-seeded with the three
+      # built-in example servers.
+      MCP_CATALOG_PATH: /catalog/mcp.json
+    volumes:
+      - ./inspector/mcp.json:/catalog/mcp.json
+    ports:
+      # Bound to localhost only — the inspector backend can spawn processes.
+      - "127.0.0.1:${MCP_INSPECTOR_UI_PORT:-6274}:6274"
+      - "127.0.0.1:${MCP_INSPECTOR_PROXY_PORT:-6277}:6277"
+    depends_on:
+      - mcp-server
+    restart: unless-stopped

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mcp-workbench": {
+      "type": "streamable-http",
+      "url": "http://mcp-server:8010/mcp"
+    }
+  }
+}
