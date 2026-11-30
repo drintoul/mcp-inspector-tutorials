@@ -8,6 +8,18 @@ The repo runs two containers: a Python MCP server (official `mcp` SDK v2,
 an Inspector feature, and the Inspector UI itself. The lessons are served
 *by the server* as `tutorial://` resources — you learn the Inspector by using it.
 
+## Why this repo exists
+
+I built this repo to teach myself how to use the **full functionality of the
+MCP Inspector** — the best-in-class way to interact with and test an MCP
+server. Rather than read docs in the abstract, I wanted a real server whose
+every feature exists to exercise one corner of the Inspector: tools with
+every parameter type, errors, progress notifications, logging, prompts with
+arguments, static resources and URI templates, protocol-level notifications,
+and the request/response inspector itself. Building it taught me both sides
+of the protocol — what a server can expose and how the Inspector surfaces it —
+and the result doubles as a tutorial for anyone else doing the same.
+
 ```mermaid
 flowchart LR
     Browser["Browser<br/>localhost:6274"] -->|HTTP| Inspector["mcp-inspector-tutorials-inspector<br/>Inspector UI + backend"]
