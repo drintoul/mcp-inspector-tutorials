@@ -66,6 +66,7 @@ Then:
 | `tutorial://05-resources`      | Static resources & URI templates               |
 | `tutorial://06-notifications`  | Protocol view, notifications, ping             |
 | `tutorial://07-build-your-own` | Add your own tool and see it appear            |
+| `tutorial://08-llm-ollama`     | Chat with a real LLM via Ollama (optional)     |
 
 ## The demo surface
 
@@ -90,6 +91,7 @@ Each module exists to make one Inspector feature visible:
 ├── documents/                 # Served live as docs://<filename>
 ├── tutorials/                 # Served live as tutorial://<name>
 ├── scripts/smoke_test.py      # End-to-end test over the MCP protocol
+├── scripts/ollama_chat.py     # LLM host: Ollama + MCP tool-calling loop
 └── mcp_template/              # The server (mounted live — restart to reload)
     ├── server.py              # Builds MCPServer, adds /health, runs transport
     ├── settings.py            # Reads configuration from environment / .env
@@ -128,6 +130,24 @@ python3 scripts/smoke_test.py http://host:port/mcp
 
 Covers initialize, tools, prompts, resources, and `/health` — extend the
 `rpc()` calls to test your own additions.
+
+## Chatting with a local LLM
+
+The Inspector is deliberately deterministic — `prompts/get` renders
+messages and stops; there is no model attached. `scripts/ollama_chat.py`
+closes that loop with a local [Ollama](https://ollama.com) model: it pulls
+tool schemas and prompt messages over MCP, then runs a tool-calling chat
+loop. Stdlib only — no new dependencies.
+
+```bash
+ollama pull llama3.1:8b                    # once; any tools-capable model works
+python3 scripts/ollama_chat.py             # summarize docs://flanders.md
+python3 scripts/ollama_chat.py --message "roll a d20 for me"
+python3 scripts/ollama_chat.py --prompt brainstorm --arg topic=mcp
+```
+
+Prompt args starting with `@` are fetched via `resources/read`, so a real
+document can feed a prompt. Details in `tutorial://08-llm-ollama`.
 
 ## Configuration
 

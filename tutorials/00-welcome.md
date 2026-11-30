@@ -31,6 +31,7 @@ just open the files in `tutorials/`.
 | `tutorial://05-resources`         | Static resources & URI templates        |
 | `tutorial://06-notifications`     | Protocol view, logs, notifications       |
 | `tutorial://07-build-your-own`    | Add your own tool and see it appear     |
+| `tutorial://08-llm-ollama`        | Chat with a real LLM via Ollama         |
 
 ## The one thing to remember
 

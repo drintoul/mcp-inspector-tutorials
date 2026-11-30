@@ -63,4 +63,6 @@ it — extend it to cover your new tool for a real check.
   **Export** (share server configs), and server-side **elicitation**
   (`ctx.elicit` — the server asks *you* questions mid-tool-call).
 
-You've finished the tutorial tour — go build something.
+You've finished the tutorial tour — go build something. If you have a local
+Ollama install, `tutorial://08-llm-ollama` is an optional extra lesson:
+put a real model between the prompts and the tools.
