@@ -1,4 +1,4 @@
-# MCP Workbench
+# MCP Inspector Tutorials
 
 A hands-on tutorial environment for the **[MCP Inspector](https://github.com/modelcontextprotocol/inspector)** — the official UI for exploring and debugging
 [Model Context Protocol](https://modelcontextprotocol.io) servers.
@@ -10,8 +10,8 @@ an Inspector feature, and the Inspector UI itself. The lessons are served
 
 ```mermaid
 flowchart LR
-    Browser["Browser<br/>localhost:6274"] -->|HTTP| Inspector["mcp-workbench-inspector<br/>Inspector UI + backend"]
-    Inspector -->|"Streamable HTTP<br/>http://mcp-server:8010/mcp"| Server["mcp-workbench<br/>MCP server"]
+    Browser["Browser<br/>localhost:6274"] -->|HTTP| Inspector["mcp-inspector-tutorials-inspector<br/>Inspector UI + backend"]
+    Inspector -->|"Streamable HTTP<br/>http://mcp-server:8010/mcp"| Server["mcp-inspector-tutorials<br/>MCP server"]
     Server --> Docs["documents/<br/>docs:// resources"]
     Server --> Tutorials["tutorials/<br/>tutorial:// resources"]
     Server --> Code["mcp_template/<br/>tools · prompts · resources"]
@@ -24,17 +24,17 @@ cp .env.example .env          # adjust ports/secrets as needed
 docker compose up -d --build
 ```
 
-| Container                 | What                                           |
-| ------------------------- | ---------------------------------------------- |
-| `mcp-workbench`           | MCP server → `http://localhost:8010/mcp`       |
-| `mcp-workbench-inspector` | Inspector UI → `http://localhost:6274`         |
+| Container                           | What                                     |
+| ----------------------------------- | ---------------------------------------- |
+| `mcp-inspector-tutorials`           | MCP server → `http://localhost:8010/mcp` |
+| `mcp-inspector-tutorials-inspector` | Inspector UI → `http://localhost:6274`   |
 
 Then:
 
 1. Open `http://localhost:6274` — no token needed, auth is disabled because
    the UI is bound to localhost only (see `DANGEROUSLY_OMIT_AUTH` in
    `docker-compose.yaml`).
-2. Flip the toggle on the `mcp-workbench` card to connect — it's
+2. Flip the toggle on the `mcp-inspector-tutorials` card to connect — it's
    pre-registered via `inspector/mcp.json` (which also replaces the
    Inspector's three built-in example servers).
 3. Start with **lesson 00** — Resources tab → templates → `tutorial://{name}`
@@ -70,7 +70,7 @@ Each module exists to make one Inspector feature visible:
 
 ```
 .
-├── docker-compose.yaml        # Server + Inspector (project: mcp-workbench)
+├── docker-compose.yaml        # Server + Inspector (project: mcp-inspector-tutorials)
 ├── Dockerfile
 ├── requirements.txt           # mcp==2.3.0, python-dotenv
 ├── .env / .env.example        # Configuration + secrets
@@ -126,7 +126,7 @@ All configuration comes from environment variables — injected by compose via
 
 | Variable                   | Default           | Description                                 |
 | -------------------------- | ----------------- | ------------------------------------------- |
-| `MCP_SERVER_NAME`          | `mcp-workbench`   | Server name reported to clients             |
+| `MCP_SERVER_NAME`          | `mcp-inspector-tutorials`   | Server name reported to clients             |
 | `MCP_TRANSPORT`            | `streamable-http` | `streamable-http`, `sse`, or `stdio`        |
 | `MCP_HOST`                 | `0.0.0.0`         | Bind address (HTTP transports)              |
 | `MCP_PORT`                 | `8000`            | Port; must match the URL in `inspector/mcp.json` |
@@ -147,3 +147,10 @@ All configuration comes from environment variables — injected by compose via
   this binding for safety.
 - Never return secret values from tools; `check_example_api_key` shows the
   safe pattern.
+
+## Contributing, security & license
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) — dev setup, conventions, testing
+- [SECURITY.md](SECURITY.md) — reporting vulnerabilities + this project's
+  security posture (read before exposing the Inspector beyond localhost)
+- [LICENSE](LICENSE) — MIT

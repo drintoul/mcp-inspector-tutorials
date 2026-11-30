@@ -1,10 +1,10 @@
-name: mcp-workbench
+name: mcp-inspector-tutorials
 
 services:
   mcp-server:
     build: .
-    image: mcp-workbench:latest
-    container_name: mcp-workbench
+    image: mcp-inspector-tutorials:latest
+    container_name: mcp-inspector-tutorials
     env_file:
       - .env
     ports:
@@ -28,7 +28,7 @@ services:
 
   inspector:
     image: ghcr.io/modelcontextprotocol/inspector:2.16.0
-    container_name: mcp-workbench-inspector
+    container_name: mcp-inspector-tutorials-inspector
     environment:
       HOST: "0.0.0.0"
       MCP_AUTO_OPEN_ENABLED: "false"

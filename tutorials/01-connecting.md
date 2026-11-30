@@ -7,7 +7,7 @@
 1. Open the Inspector at `http://localhost:6274` — no auth token needed;
    `DANGEROUSLY_OMIT_AUTH` is set in `docker-compose.yaml` (safe only because
    the UI is bound to localhost).
-2. The `mcp-workbench` card is already in the server list — it's
+2. The `mcp-inspector-tutorials` card is already in the server list — it's
    pre-registered in `inspector/mcp.json`, the catalog mounted into the
    Inspector container.
 3. Flip the toggle on the card to **connect**.
@@ -25,7 +25,7 @@ written back to `inspector/mcp.json`.
 
 After connecting, the dashboard shows:
 
-- **Server info** — name/version (`mcp-workbench`, from `MCPServer(name=...)`)
+- **Server info** — name/version (`mcp-inspector-tutorials`, from `MCPServer(name=...)`)
   and the negotiated protocol version.
 - **Capabilities** — `tools`, `prompts`, `resources` — what this server
   declared during `initialize`.

@@ -63,4 +63,4 @@ it — extend it to cover your new tool for a real check.
   **Export** (share server configs), and server-side **elicitation**
   (`ctx.elicit` — the server asks *you* questions mid-tool-call).
 
-You've finished the workbench tour — go build something.
+You've finished the tutorial tour — go build something.
