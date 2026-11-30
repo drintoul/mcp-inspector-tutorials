@@ -161,7 +161,7 @@ All configuration comes from environment variables — injected by compose via
 | `MCP_SERVER_NAME`          | `mcp-inspector-tutorials`   | Server name reported to clients             |
 | `MCP_TRANSPORT`            | `streamable-http` | `streamable-http`, `sse`, or `stdio`        |
 | `MCP_HOST`                 | `0.0.0.0`         | Bind address (HTTP transports)              |
-| `MCP_PORT`                 | `8000`            | Port; must match the URL in `inspector/mcp.json` |
+| `MCP_PORT`                 | `8010`            | Port; must match the URL in `inspector/mcp.json` |
 | `MCP_STREAMABLE_HTTP_PATH` | `/mcp`            | URL path of the MCP endpoint                |
 | `MCP_LOG_LEVEL`            | `INFO`            | Python logging level                        |
 | `MCP_DOCUMENTS_DIR`        | `documents`       | Directory served as `docs://` resources     |
