@@ -87,7 +87,7 @@ Each module exists to make one Inspector feature visible:
 ├── Dockerfile
 ├── requirements.txt           # mcp==2.3.0, python-dotenv
 ├── .env / .env.example        # Configuration + secrets
-├── inspector/mcp.json         # Inspector server catalog (pre-registers the server)
+├── inspector/                 # Inspector image: bakes in mcp.json as a writable catalog
 ├── documents/                 # Served live as docs://<filename>
 ├── tutorials/                 # Served live as tutorial://<name>
 ├── scripts/smoke_test.py      # End-to-end test over the MCP protocol
@@ -177,6 +177,11 @@ All configuration comes from environment variables — injected by compose via
 - Inspector ports are published to `127.0.0.1` only — its backend can spawn
   processes, don't expose it on the LAN. `DANGEROUSLY_OMIT_AUTH` relies on
   this binding for safety.
+- The Inspector persists UI state (server toggles, pagination prefs) into
+  its catalog via atomic temp-file writes — that's why `mcp.json` is baked
+  into a small derived image (`inspector/Dockerfile`) with a `node`-writable
+  `/catalog` instead of bind-mounted. To change the server list: edit
+  `inspector/mcp.json`, then `docker compose up -d --build inspector`.
 - Never return secret values from tools; `check_example_api_key` shows the
   safe pattern.
 

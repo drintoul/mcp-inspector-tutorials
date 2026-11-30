@@ -27,7 +27,11 @@ services:
     restart: unless-stopped
 
   inspector:
-    image: ghcr.io/modelcontextprotocol/inspector:2.16.0
+    # Derived image bakes in inspector/mcp.json as a *writable* catalog —
+    # the Inspector persists UI state there and a bind-mounted file would
+    # throw EACCES. Edit inspector/mcp.json, then rebuild this service.
+    build: ./inspector
+    image: mcp-inspector-tutorials-inspector:latest
     container_name: mcp-inspector-tutorials-inspector
     environment:
       HOST: "0.0.0.0"
@@ -35,11 +39,9 @@ services:
       # Skip the per-launch session token. Only safe because the ports below
       # are published to 127.0.0.1 — never expose the UI on the LAN like this.
       DANGEROUSLY_OMIT_AUTH: "true"
-      # Server catalog — a mounted file is never re-seeded with the three
-      # built-in example servers.
+      # Server catalog — baked into the image, never re-seeded with the
+      # three built-in example servers.
       MCP_CATALOG_PATH: /catalog/mcp.json
-    volumes:
-      - ./inspector/mcp.json:/catalog/mcp.json
     ports:
       # Bound to localhost only — the inspector backend can spawn processes.
       - "127.0.0.1:${MCP_INSPECTOR_UI_PORT:-6274}:6274"
